@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "my-first-rn-app",
-    "slug": "my-first-rn-app",
+    "name": "Curator",
+    "slug": "curator",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "myfirstrnapp",
+    "scheme": "curator",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
