@@ -19,7 +19,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { z } from "zod";
 
 const signInSchema = z.object({
-  email: z.email().min(1, { message: "Email is required" }),
+  email: z
+    .email({ message: "Invalid email address" })
+    .min(1, { message: "Email is required" }),
   password: z.string().min(1, { message: "Password is required" }),
 });
 
@@ -75,6 +77,8 @@ const Page = () => {
 
   const form = useForm<SignInFormType>({
     resolver: zodResolver(signInSchema),
+    /** Validate only when Sign In is pressed. */
+    mode: "onSubmit",
     defaultValues: {
       email: "",
       password: "",

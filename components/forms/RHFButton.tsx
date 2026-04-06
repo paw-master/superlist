@@ -1,6 +1,7 @@
 import { useColorTheme } from "@/hooks/useColorTheme";
 import { useMemo } from "react";
 import type { FieldValues, UseFormReturn } from "react-hook-form";
+import { useFormState } from "react-hook-form";
 import {
   Pressable,
   StyleSheet,
@@ -24,7 +25,8 @@ export const RHFButton = <TFieldValues extends FieldValues>({
   style: styleFromParent,
   ...rest
 }: RHFButtonProps<TFieldValues>) => {
-  const isSubmitting = form.formState.isSubmitting;
+  const { control } = form;
+  const { isSubmitting } = useFormState({ control });
   const isDisabled = disabled ?? isSubmitting;
 
   const theme = useColorTheme();

@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import type { FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
-import { Controller } from "react-hook-form";
+import { Controller, useFormState } from "react-hook-form";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
 import { useColorTheme } from "@/hooks/useColorTheme";
@@ -24,10 +24,9 @@ export const RHFInput = <TFieldValues extends FieldValues>({
   leftIcon,
   rightIcon,
 }: RHFInputProps<TFieldValues>) => {
-  const {
-    control,
-    formState: { errors },
-  } = form;
+  const { control } = form;
+  /** Subscribe to form state so errors re-render after submit (not only on Fast Refresh). */
+  const { errors } = useFormState({ control, name });
 
   const theme = useColorTheme();
 
@@ -115,9 +114,7 @@ export const RHFInput = <TFieldValues extends FieldValues>({
           </View>
         )}
       />
-      {hasError && (
-        <Text style={styles.error}>{String(error?.message ?? "")}</Text>
-      )}
+      {hasError && <Text style={styles.error}>{error?.message as string}</Text>}
     </View>
   );
 };
