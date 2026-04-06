@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   form: {
-    gap: 24,
+    gap: 16,
   },
   socialButtons: {
     flexDirection: "row",
